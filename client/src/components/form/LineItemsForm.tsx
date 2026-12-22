@@ -166,6 +166,7 @@ export default function LineItemsForm({
                   <Text weight="medium">
                     {currencySymbol}{' '}
                     {(item.quantity * item.rate).toLocaleString('en-MY', {
+                      maximumFractionDigits: 2,
                       minimumFractionDigits: 2
                     })}
                   </Text>
@@ -215,6 +216,7 @@ export default function LineItemsForm({
                   <Text align="right" weight="medium">
                     {currencySymbol}{' '}
                     {(item.quantity * item.rate).toLocaleString('en-MY', {
+                      maximumFractionDigits: 2,
                       minimumFractionDigits: 2
                     })}
                   </Text>

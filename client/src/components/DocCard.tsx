@@ -66,6 +66,7 @@ export default function DocCard<T extends DocEntry>({
   const docs = type === 'invoice' ? forgeAPI.invoices : forgeAPI.receipts
   const clientName = data.expand?.bill_to?.name
   const amount = (data.subtotal || 0).toLocaleString('en-MY', {
+    maximumFractionDigits: 2,
     minimumFractionDigits: 2
   })
 

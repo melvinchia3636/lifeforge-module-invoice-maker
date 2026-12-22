@@ -62,6 +62,7 @@ export default function TotalsForm({
           <Text>
             {currencySymbol}{' '}
             {subtotal.toLocaleString('en-MY', {
+              maximumFractionDigits: 2,
               minimumFractionDigits: 2
             })}
           </Text>
@@ -248,6 +249,7 @@ export default function TotalsForm({
             <Text weight="semibold">
               {currencySymbol}{' '}
               {total.toLocaleString('en-MY', {
+                maximumFractionDigits: 2,
                 minimumFractionDigits: 2
               })}
             </Text>
@@ -277,6 +279,7 @@ export default function TotalsForm({
             <Text color="custom-500" size="lg" weight="bold">
               {currencySymbol}{' '}
               {balanceDue.toLocaleString('en-MY', {
+                maximumFractionDigits: 2,
                 minimumFractionDigits: 2
               })}
             </Text>

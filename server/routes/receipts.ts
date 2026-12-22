@@ -2,6 +2,8 @@ import { and, desc, eq, ilike, or, sql } from 'drizzle-orm'
 import { createSelectSchema } from 'drizzle-orm/zod'
 import z from 'zod'
 
+import { sendInvoiceMakerMail } from '../mail'
+import { buildReceiptEmail } from '../mail/templates'
 import forge from '../forge'
 import {
   invoiceMakerClients,
@@ -466,3 +468,84 @@ export const duplicate = forge
 
     return response.created(null)
   })
+
+export const sendEmail = forge
+  .mutation({
+    description: 'Send a receipt email with its PDF attachment',
+    input: {
+      query: z.object({
+        id: forge.existsIn(z.string(), invoiceMakerReceipts)
+      }),
+      body: z.object({
+        recipient: z.string().email()
+      })
+    },
+    media: {
+      attachment: {
+        optional: false
+      }
+    },
+    output: {
+      NO_CONTENT: true
+    }
+  })
+  .callback(
+    async ({
+      db,
+      query: { id },
+      body: { recipient },
+      media: { attachment },
+      core: { crypto },
+      response
+    }) => {
+      if (!attachment || typeof attachment === 'string') {
+        return response.badRequest('A valid PDF attachment is required')
+      }
+
+      const receipt = await db.query.receipts.findFirst({ where: { id } })
+
+      if (!receipt) {
+        return response.notFound()
+      }
+
+      const items = await db
+        .select()
+        .from(invoiceMakerReceiptItems)
+        .where(eq(invoiceMakerReceiptItems.receipt, id))
+        .orderBy(invoiceMakerReceiptItems.order)
+
+      const client = receipt.bill_to
+        ? await db.query.clients.findFirst({ where: { id: receipt.bill_to } })
+        : undefined
+
+      if (!client) {
+        return response.badRequest('Receipt has no client')
+      }
+
+      const settings = await db.query.settings.findFirst()
+
+      if (!settings) {
+        return response.badRequest('Settings not found')
+      }
+
+      const email = buildReceiptEmail({ receipt, items, client, settings })
+      const smtpPassword = settings.smtp_password
+        ? crypto.decrypt(settings.smtp_password, process.env.MASTER_KEY!)
+        : ''
+
+      await sendInvoiceMakerMail({
+        settings,
+        smtpPassword,
+        to: recipient,
+        subject: email.subject,
+        text: email.text,
+        html: email.html,
+        attachment: {
+          filename: attachment.originalName || `${receipt.receipt_number}.pdf`,
+          content: await attachment.read()
+        }
+      })
+
+      return response.noContent()
+    }
+  )

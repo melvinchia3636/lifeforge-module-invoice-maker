@@ -35,13 +35,16 @@
     "duplicate": "Duplicate",
     "manageClients": "Manage Clients",
     "changeStatus": "Change Status",
-    "settings": "Settings"
+    "settings": "Settings",
+    "sendEmail": "Send Email",
+    "sendTestEmail": "Send Test Email"
   },
   "tabs": {
     "company": "Company",
     "defaults": "Defaults",
     "bank": "Bank",
-    "numbering": "Numbering"
+    "numbering": "Numbering",
+    "email": "Email"
   },
   "pages": {
     "newInvoice": "New Invoice",
@@ -95,7 +98,18 @@
     "invoiceNumber": "Invoice Number",
     "receiptNumber": "Receipt Number",
     "referenceNumber": "Reference Number",
-    "status": "Status"
+    "status": "Status",
+    "issuerName": "Issuer Name",
+    "designation": "Designation",
+    "smtpHost": "SMTP Host",
+    "smtpPort": "SMTP Port",
+    "smtpSecure": "Use Secure Connection (TLS/SSL)",
+    "smtpUsername": "SMTP Username",
+    "smtpPassword": "SMTP Password",
+    "smtpFromName": "From Name",
+    "smtpFromEmail": "From Email",
+    "recipient": "Recipient Email",
+    "testRecipient": "Recipient Email"
   },
   "modals": {
     "clients": {
@@ -117,7 +131,9 @@
     "renameInvoice": "Rename Invoice",
     "renameReceipt": "Rename Receipt",
     "changeInvoiceStatus": "Change Invoice Status",
-    "changeReceiptStatus": "Change Receipt Status"
+    "changeReceiptStatus": "Change Receipt Status",
+    "sendEmail": "Send Email",
+    "testEmail": "Send Test Email"
   },
   "toast": {
     "invoiceCreated": "Invoice created successfully",
@@ -164,5 +180,15 @@
     "issued": "Issued",
     "overdue": "Overdue",
     "cancelled": "Cancelled"
+  },
+  "toasts": {
+    "emailSent": "Email sent successfully",
+    "emailFailed": "Failed to send email",
+    "testEmailSent": "Test email sent successfully",
+    "testEmailFailed": "Failed to send test email"
+  },
+  "validation": {
+    "emailRequired": "Email is required",
+    "emailInvalid": "Enter a valid email address"
   }
 }

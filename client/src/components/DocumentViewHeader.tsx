@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 
-import { pdf } from '@react-pdf/renderer'
-
 import type { InferOutput } from '@lifeforge/api'
 import { useModuleTranslation } from '@lifeforge/localization'
 import {
@@ -17,9 +15,7 @@ import {
   useModalStore
 } from '@lifeforge/ui'
 
-import { InvoicePdf } from '@/components/pdf/documents/InvoicePdf'
-import { ReceiptPdf } from '@/components/pdf/documents/ReceiptPdf'
-import { ensurePdfFont, resolveMediaDataUrl } from '@/components/pdf/shared/fonts'
+import { generateDocumentPdfBlob } from '@/components/pdf/shared/generateDocumentPdf'
 import type { PdfCalculations } from '@/components/pdf/shared/types'
 import {
   INVOICE_STATUS_CONFIG,
@@ -28,6 +24,7 @@ import {
 import { forgeAPI } from '@/manifest'
 import ModifyInvoiceStatusModal from '@/modals/ModifyInvoiceStatusModal'
 import ModifyReceiptStatusModal from '@/modals/ModifyReceiptStatusModal'
+import SendDocumentEmailModal from '@/modals/SendDocumentEmailModal'
 
 type Invoice = InferOutput<typeof forgeAPI.invoices.getById>
 type Receipt = InferOutput<typeof forgeAPI.receipts.getById>
@@ -67,29 +64,23 @@ export default function DocumentViewHeader({
     setDownloading(true)
 
     try {
-      await ensurePdfFont()
-
-      const logoSrc = await resolveMediaDataUrl(settings.default_logo)
-
-      const blob = await pdf(
-        isInvoice ? (
-          <InvoicePdf
-            calculations={calculations}
-            currencySymbol={currencySymbol}
-            invoice={data}
-            logoSrc={logoSrc}
-            settings={settings}
-          />
-        ) : (
-          <ReceiptPdf
-            calculations={calculations}
-            currencySymbol={currencySymbol}
-            logoSrc={logoSrc}
-            receipt={data}
-            settings={settings}
-          />
-        )
-      ).toBlob()
+      const blob = await generateDocumentPdfBlob(
+        isInvoice
+          ? {
+              type: 'invoice',
+              data,
+              settings,
+              currencySymbol,
+              calculations
+            }
+          : {
+              type: 'receipt',
+              data,
+              settings,
+              currencySymbol,
+              calculations
+            }
+      )
 
       const url = URL.createObjectURL(blob)
       const link = document.createElement('a')
@@ -101,6 +92,16 @@ export default function DocumentViewHeader({
     } finally {
       setDownloading(false)
     }
+  }
+
+  function handleSendEmail() {
+    open(SendDocumentEmailModal, {
+      type: documentType,
+      data,
+      settings,
+      currencySymbol,
+      calculations
+    })
   }
 
   function handleChangeStatus() {
@@ -132,7 +133,7 @@ export default function DocumentViewHeader({
             minWidth="0"
           >
             <Text truncate size="2xl" weight="semibold">
-              <Text as="span" color="muted">
+              <Text as="span" color="muted" transform="capitalize">
                 {t(`items.${documentType}`, isInvoice ? 'Invoice' : 'Receipt')}
               </Text>{' '}
               #{documentNumber}
@@ -175,6 +176,11 @@ export default function DocumentViewHeader({
                 }
               />
             )}
+            <ContextMenuItem
+              icon="tabler:mail"
+              label="sendEmail"
+              onClick={handleSendEmail}
+            />
             <ContextMenuItem
               icon="tabler:pencil"
               label="edit"

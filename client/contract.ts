@@ -36,6 +36,7 @@ export type EndpointInvoicesList_OutputOK = {
   };
 }[];
 export type EndpointInvoicesRemove_OutputNO_CONTENT = void;
+export type EndpointInvoicesSendEmail_OutputNO_CONTENT = void;
 export type EndpointItemsListByInvoice_OutputOK = {
   id: string;
   invoice: string | null;
@@ -82,6 +83,7 @@ export type EndpointReceiptsList_OutputOK = {
   };
 }[];
 export type EndpointReceiptsRemove_OutputNO_CONTENT = void;
+export type EndpointReceiptsSendEmail_OutputNO_CONTENT = void;
 export type EndpointReceiptItemsListByReceipt_OutputOK = {
   id: string;
   receipt: string | null;
@@ -101,6 +103,7 @@ export type EndpointClientsList_OutputOK = {
   updated: string;
 }[];
 export type EndpointClientsRemove_OutputNO_CONTENT = void;
+export type EndpointSettingsSendTestEmail_OutputNO_CONTENT = void;
 
 export interface Contract {
   invoices: {
@@ -109,6 +112,7 @@ export interface Contract {
     getById: EndpointInvoicesGetById;
     list: EndpointInvoicesList;
     remove: EndpointInvoicesRemove;
+    sendEmail: EndpointInvoicesSendEmail;
     update: EndpointInvoicesUpdate;
   };
   items: {
@@ -124,6 +128,7 @@ export interface Contract {
     getById: EndpointReceiptsGetById;
     list: EndpointReceiptsList;
     remove: EndpointReceiptsRemove;
+    sendEmail: EndpointReceiptsSendEmail;
     update: EndpointReceiptsUpdate;
   };
   receiptItems: {
@@ -142,6 +147,7 @@ export interface Contract {
   };
   settings: {
     get: EndpointSettingsGet;
+    sendTestEmail: EndpointSettingsSendTestEmail;
     update: EndpointSettingsUpdate;
   };
 }
@@ -290,6 +296,23 @@ export interface EndpointInvoicesRemove {
 }
 export interface EndpointInvoicesRemove_InputQuery {
   id: string;
+}
+export interface EndpointInvoicesSendEmail {
+  method: "post";
+  input: {
+    query?: EndpointInvoicesSendEmail_InputQuery;
+    body?: EndpointInvoicesSendEmail_InputBody;
+  };
+  output: {
+    NO_CONTENT: EndpointInvoicesSendEmail_OutputNO_CONTENT;
+  };
+  media: {attachment: {optional: false}};
+}
+export interface EndpointInvoicesSendEmail_InputQuery {
+  id: string;
+}
+export interface EndpointInvoicesSendEmail_InputBody {
+  recipient: string;
 }
 export interface EndpointInvoicesUpdate {
   method: "post";
@@ -588,6 +611,23 @@ export interface EndpointReceiptsRemove {
 export interface EndpointReceiptsRemove_InputQuery {
   id: string;
 }
+export interface EndpointReceiptsSendEmail {
+  method: "post";
+  input: {
+    query?: EndpointReceiptsSendEmail_InputQuery;
+    body?: EndpointReceiptsSendEmail_InputBody;
+  };
+  output: {
+    NO_CONTENT: EndpointReceiptsSendEmail_OutputNO_CONTENT;
+  };
+  media: {attachment: {optional: false}};
+}
+export interface EndpointReceiptsSendEmail_InputQuery {
+  id: string;
+}
+export interface EndpointReceiptsSendEmail_InputBody {
+  recipient: string;
+}
 export interface EndpointReceiptsUpdate {
   method: "post";
   input: {
@@ -852,6 +892,8 @@ export interface EndpointSettingsGet_OutputOK {
   company_reg_no: string;
   company_email: string;
   company_tel_no: string;
+  issuer_name: string;
+  designation: string;
   default_logo: string;
   default_payment_terms: string;
   default_notes: string;
@@ -865,8 +907,28 @@ export interface EndpointSettingsGet_OutputOK {
   next_invoice_number: number;
   receipt_prefix: string;
   next_receipt_number: number;
+  smtp_host: string;
+  smtp_port: number;
+  smtp_secure: boolean;
+  smtp_username: string;
+  smtp_from_name: string;
+  smtp_from_email: string;
   created: string;
   updated: string;
+  smtp_password_configured: boolean;
+}
+export interface EndpointSettingsSendTestEmail {
+  method: "post";
+  input: {
+    body?: EndpointSettingsSendTestEmail_InputBody;
+  };
+  output: {
+    NO_CONTENT: EndpointSettingsSendTestEmail_OutputNO_CONTENT;
+  };
+  media: null;
+}
+export interface EndpointSettingsSendTestEmail_InputBody {
+  recipient: string;
 }
 export interface EndpointSettingsUpdate {
   method: "post";
@@ -884,6 +946,8 @@ export interface EndpointSettingsUpdate_InputBody {
   company_reg_no?: string;
   company_email?: string;
   company_tel_no?: string;
+  issuer_name?: string;
+  designation?: string;
   default_payment_terms?: string;
   default_notes?: string;
   default_tax_rate?: number;
@@ -896,6 +960,13 @@ export interface EndpointSettingsUpdate_InputBody {
   next_invoice_number?: number;
   receipt_prefix?: string;
   next_receipt_number?: number;
+  smtp_host?: string;
+  smtp_port?: number;
+  smtp_secure?: boolean;
+  smtp_username?: string;
+  smtp_password?: string;
+  smtp_from_name?: string;
+  smtp_from_email?: string;
 }
 export interface EndpointSettingsUpdate_OutputOK {
   id: string;
@@ -904,6 +975,8 @@ export interface EndpointSettingsUpdate_OutputOK {
   company_reg_no: string;
   company_email: string;
   company_tel_no: string;
+  issuer_name: string;
+  designation: string;
   default_logo: string;
   default_payment_terms: string;
   default_notes: string;
@@ -917,6 +990,13 @@ export interface EndpointSettingsUpdate_OutputOK {
   next_invoice_number: number;
   receipt_prefix: string;
   next_receipt_number: number;
+  smtp_host: string;
+  smtp_port: number;
+  smtp_secure: boolean;
+  smtp_username: string;
+  smtp_from_name: string;
+  smtp_from_email: string;
   created: string;
   updated: string;
+  smtp_password_configured: boolean;
 }

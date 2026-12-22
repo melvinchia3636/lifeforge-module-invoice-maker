@@ -47,9 +47,6 @@ function DocWrapper({
     <>
       <DocModuleHeader
         newButtonLabel="New Invoice"
-        onManageClients={() =>
-          navigate('/melvinchia3636--invoice-maker/client')
-        }
         onManageSettings={() => open(ModifySettingsModal, {})}
         onNewClick={() =>
           navigate(`/melvinchia3636--invoice-maker/${type}/modify`)

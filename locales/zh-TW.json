@@ -35,13 +35,16 @@
     "duplicate": "複製",
     "manageClients": "管理客戶",
     "changeStatus": "更改狀態",
-    "settings": "設定"
+    "settings": "設定",
+    "sendEmail": "傳送郵件",
+    "sendTestEmail": "傳送測試郵件"
   },
   "tabs": {
     "company": "公司",
     "defaults": "預設",
     "bank": "銀行",
-    "numbering": "編號"
+    "numbering": "編號",
+    "email": "郵件"
   },
   "pages": {
     "newInvoice": "新建發票",
@@ -95,7 +98,18 @@
     "invoiceNumber": "發票編號",
     "receiptNumber": "收據編號",
     "referenceNumber": "參考編號",
-    "status": "狀態"
+    "status": "狀態",
+    "issuerName": "簽發人姓名",
+    "designation": "職稱",
+    "smtpHost": "SMTP 主機",
+    "smtpPort": "SMTP 連接埠",
+    "smtpSecure": "使用安全連線 (TLS/SSL)",
+    "smtpUsername": "SMTP 使用者名稱",
+    "smtpPassword": "SMTP 密碼",
+    "smtpFromName": "寄件人名稱",
+    "smtpFromEmail": "寄件人郵箱",
+    "recipient": "收件人郵箱",
+    "testRecipient": "收件人郵箱"
   },
   "modals": {
     "clients": {
@@ -117,7 +131,9 @@
     "renameInvoice": "重新命名發票",
     "renameReceipt": "重新命名收據",
     "changeInvoiceStatus": "更改發票狀態",
-    "changeReceiptStatus": "更改收據狀態"
+    "changeReceiptStatus": "更改收據狀態",
+    "sendEmail": "傳送郵件",
+    "testEmail": "傳送測試郵件"
   },
   "toast": {
     "invoiceCreated": "發票建立成功",
@@ -164,5 +180,15 @@
     "issued": "已開立",
     "overdue": "已逾期",
     "cancelled": "已取消"
+  },
+  "toasts": {
+    "emailSent": "郵件傳送成功",
+    "emailFailed": "傳送郵件失敗",
+    "testEmailSent": "測試郵件傳送成功",
+    "testEmailFailed": "傳送測試郵件失敗"
+  },
+  "validation": {
+    "emailRequired": "郵箱為必填項",
+    "emailInvalid": "請輸入有效的郵箱地址"
   }
 }

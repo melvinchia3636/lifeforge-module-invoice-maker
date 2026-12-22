@@ -9,12 +9,10 @@ import {
 function DocModuleHeader({
   newButtonLabel,
   onNewClick,
-  onManageClients,
   onManageSettings
 }: {
   newButtonLabel: string
   onNewClick: () => void
-  onManageClients: () => void
   onManageSettings: () => void
 }) {
   return (
@@ -29,11 +27,6 @@ function DocModuleHeader({
             {newButtonLabel}
           </Button>
           <ContextMenu>
-            <ContextMenuItem
-              icon="tabler:users"
-              label="manageClients"
-              onClick={onManageClients}
-            />
             <ContextMenuItem
               icon="tabler:settings"
               label="settings"

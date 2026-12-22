@@ -2,6 +2,8 @@ import { and, desc, eq, ilike, or, sql } from 'drizzle-orm'
 import { createSelectSchema } from 'drizzle-orm/zod'
 import z from 'zod'
 
+import { sendInvoiceMakerMail } from '../mail'
+import { buildInvoiceEmail } from '../mail/templates'
 import forge from '../forge'
 import {
   invoiceMakerClients,
@@ -470,3 +472,91 @@ export const duplicate = forge
 
     return response.created(null)
   })
+
+export const sendEmail = forge
+  .mutation({
+    description: 'Send an invoice email with its PDF attachment',
+    input: {
+      query: z.object({
+        id: forge.existsIn(z.string(), invoiceMakerInvoices)
+      }),
+      body: z.object({
+        recipient: z.string().email()
+      })
+    },
+    media: {
+      attachment: {
+        optional: false
+      }
+    },
+    output: {
+      NO_CONTENT: true
+    }
+  })
+  .callback(
+    async ({
+      db,
+      query: { id },
+      body: { recipient },
+      media: { attachment },
+      core: { crypto },
+      response
+    }) => {
+      if (!attachment || typeof attachment === 'string') {
+        return response.badRequest('A valid PDF attachment is required')
+      }
+
+      const invoice = await db.query.invoices.findFirst({ where: { id } })
+
+      if (!invoice) {
+        return response.notFound()
+      }
+
+      const items = await db
+        .select()
+        .from(invoiceMakerItems)
+        .where(eq(invoiceMakerItems.invoice, id))
+        .orderBy(invoiceMakerItems.order)
+
+      const client = invoice.bill_to
+        ? await db.query.clients.findFirst({ where: { id: invoice.bill_to } })
+        : undefined
+
+      if (!client) {
+        return response.badRequest('Invoice has no client')
+      }
+
+      const settings = await db.query.settings.findFirst()
+
+      if (!settings) {
+        return response.badRequest('Settings not found')
+      }
+
+      const email = buildInvoiceEmail({ invoice, items, client, settings })
+      const smtpPassword = settings.smtp_password
+        ? crypto.decrypt(settings.smtp_password, process.env.MASTER_KEY!)
+        : ''
+
+      await sendInvoiceMakerMail({
+        settings,
+        smtpPassword,
+        to: recipient,
+        subject: email.subject,
+        text: email.text,
+        html: email.html,
+        attachment: {
+          filename: attachment.originalName || `${invoice.invoice_number}.pdf`,
+          content: await attachment.read()
+        }
+      })
+
+      if (invoice.status === 'draft') {
+        await db
+          .update(invoiceMakerInvoices)
+          .set({ status: 'sent', updated: new Date() })
+          .where(eq(invoiceMakerInvoices.id, id))
+      }
+
+      return response.noContent()
+    }
+  )

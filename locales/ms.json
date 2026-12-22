@@ -35,13 +35,16 @@
     "duplicate": "Duplikasi",
     "manageClients": "Urus Pelanggan",
     "changeStatus": "Tukar Status",
-    "settings": "Tetapan"
+    "settings": "Tetapan",
+    "sendEmail": "Hantar Emel",
+    "sendTestEmail": "Hantar Emel Ujian"
   },
   "tabs": {
     "company": "Syarikat",
     "defaults": "Default",
     "bank": "Bank",
-    "numbering": "Penomboran"
+    "numbering": "Penomboran",
+    "email": "Emel"
   },
   "pages": {
     "newInvoice": "Invois Baharu",
@@ -95,7 +98,18 @@
     "invoiceNumber": "Nombor Invois",
     "receiptNumber": "Nombor Resit",
     "referenceNumber": "Nombor Rujukan",
-    "status": "Status"
+    "status": "Status",
+    "issuerName": "Nama Pengeluar",
+    "designation": "Jawatan",
+    "smtpHost": "Hos SMTP",
+    "smtpPort": "Port SMTP",
+    "smtpSecure": "Gunakan Sambungan Selamat (TLS/SSL)",
+    "smtpUsername": "Nama Pengguna SMTP",
+    "smtpPassword": "Kata Laluan SMTP",
+    "smtpFromName": "Nama Penghantar",
+    "smtpFromEmail": "Emel Penghantar",
+    "recipient": "Emel Penerima",
+    "testRecipient": "Emel Penerima"
   },
   "modals": {
     "clients": {
@@ -117,7 +131,9 @@
     "renameInvoice": "Namakan Semula Invois",
     "renameReceipt": "Namakan Semula Resit",
     "changeInvoiceStatus": "Tukar Status Invois",
-    "changeReceiptStatus": "Tukar Status Resit"
+    "changeReceiptStatus": "Tukar Status Resit",
+    "sendEmail": "Hantar Emel",
+    "testEmail": "Hantar Emel Ujian"
   },
   "toast": {
     "invoiceCreated": "Invois berjaya dicipta",
@@ -164,5 +180,15 @@
     "issued": "Dikeluarkan",
     "overdue": "Tunggak",
     "cancelled": "Dibatalkan"
+  },
+  "toasts": {
+    "emailSent": "Emel berjaya dihantar",
+    "emailFailed": "Gagal menghantar emel",
+    "testEmailSent": "Emel ujian berjaya dihantar",
+    "testEmailFailed": "Gagal menghantar emel ujian"
+  },
+  "validation": {
+    "emailRequired": "Emel diperlukan",
+    "emailInvalid": "Masukkan alamat emel yang sah"
   }
 }

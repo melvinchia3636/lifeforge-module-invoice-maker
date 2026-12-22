@@ -1,5 +1,6 @@
 import { type RelationsBuilder } from 'drizzle-orm'
 import {
+  boolean,
   doublePrecision,
   integer,
   text,
@@ -62,6 +63,8 @@ export const invoiceMakerSettings = pgTable('settings', {
   company_reg_no: text('company_reg_no').notNull().default(''),
   company_email: text('company_email').notNull().default(''),
   company_tel_no: text('company_tel_no').notNull().default(''),
+  issuer_name: text('issuer_name').notNull().default(''),
+  designation: text('designation').notNull().default(''),
   default_logo: text('default_logo').notNull().default(''),
   default_payment_terms: text('default_payment_terms').notNull().default(''),
   default_notes: text('default_notes').notNull().default(''),
@@ -75,6 +78,13 @@ export const invoiceMakerSettings = pgTable('settings', {
   next_invoice_number: integer('next_invoice_number').notNull().default(1),
   receipt_prefix: text('receipt_prefix').notNull().default(''),
   next_receipt_number: integer('next_receipt_number').notNull().default(1),
+  smtp_host: text('smtp_host').notNull().default(''),
+  smtp_port: integer('smtp_port').notNull().default(587),
+  smtp_secure: boolean('smtp_secure').notNull().default(false),
+  smtp_username: text('smtp_username').notNull().default(''),
+  smtp_password: text('smtp_password').notNull().default(''),
+  smtp_from_name: text('smtp_from_name').notNull().default(''),
+  smtp_from_email: text('smtp_from_email').notNull().default(''),
   created: timestamp('created', { mode: 'date' }).defaultNow().notNull(),
   updated: timestamp('updated', { mode: 'date' }).defaultNow().notNull()
 })

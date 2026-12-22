@@ -5,19 +5,23 @@ import z from 'zod'
 
 import { useForgeMutation } from '@lifeforge/api'
 import {
+  Button,
   FileField,
   FormModal,
   NumberField,
+  SwitchField,
   TextAreaField,
   TextField,
   convertFormFileFieldData,
   createDefaultValues,
   createTabbedView,
   fileValueSchema,
-  getFormFileFieldInitialData
+  getFormFileFieldInitialData,
+  useModalStore
 } from '@lifeforge/ui'
 
 import { forgeAPI } from '@/manifest'
+import TestInvoiceMakerEmailModal from '@/modals/TestInvoiceMakerEmailModal'
 
 const schema = z.object({
   company_name: z.string().min(1, 'Required'),
@@ -25,6 +29,8 @@ const schema = z.object({
   company_reg_no: z.string(),
   company_email: z.string(),
   company_tel_no: z.string(),
+  issuer_name: z.string(),
+  designation: z.string(),
   default_logo: fileValueSchema,
   default_payment_terms: z.string().min(1, 'Required'),
   default_notes: z.string(),
@@ -37,7 +43,14 @@ const schema = z.object({
   invoice_prefix: z.string().min(1, 'Required'),
   next_invoice_number: z.number().nonnegative(),
   receipt_prefix: z.string().min(1, 'Required'),
-  next_receipt_number: z.number().nonnegative()
+  next_receipt_number: z.number().nonnegative(),
+  smtp_host: z.string(),
+  smtp_port: z.number().int().min(1).max(65535),
+  smtp_secure: z.boolean(),
+  smtp_username: z.string(),
+  smtp_password: z.string(),
+  smtp_from_name: z.string(),
+  smtp_from_email: z.string()
 })
 
 const SettingsTabs = createTabbedView({
@@ -45,7 +58,8 @@ const SettingsTabs = createTabbedView({
     { icon: 'tabler:building', id: 'company', name: 'tabs.company' },
     { icon: 'tabler:settings', id: 'defaults', name: 'tabs.defaults' },
     { icon: 'tabler:building-bank', id: 'bank', name: 'tabs.bank' },
-    { icon: 'tabler:123', id: 'numbering', name: 'tabs.numbering' }
+    { icon: 'tabler:123', id: 'numbering', name: 'tabs.numbering' },
+    { icon: 'tabler:mail', id: 'email', name: 'tabs.email' }
   ]
 })
 
@@ -54,6 +68,7 @@ export default function ModifySettingsModal({
 }: {
   onClose: () => void
 }) {
+  const { open } = useModalStore()
   const settingsQuery = useQuery(forgeAPI.settings.get.queryOptions())
 
   const mutation = useForgeMutation(forgeAPI.settings.update, {
@@ -71,7 +86,7 @@ export default function ModifySettingsModal({
       default_logo: settingsQuery.data
         ? getFormFileFieldInitialData(
             forgeAPI,
-            settingsQuery.data,
+            settingsQuery.data as unknown as Record<string, unknown>,
             settingsQuery.data.default_logo
           )
         : undefined
@@ -142,6 +157,20 @@ export default function ModifySettingsModal({
             label="Company Email"
             name="company_email"
             placeholder="e.g. autocountsystem@gmail.com"
+          />
+          <TextField
+            control={form.control}
+            icon="tabler:user"
+            label="inputs.issuerName"
+            name="issuer_name"
+            placeholder="e.g. John Doe"
+          />
+          <TextField
+            control={form.control}
+            icon="tabler:briefcase"
+            label="inputs.designation"
+            name="designation"
+            placeholder="e.g. Director"
           />
           <FileField
             control={form.control}
@@ -244,6 +273,76 @@ export default function ModifySettingsModal({
             label="Next Receipt Number"
             name="next_receipt_number"
           />
+        </SettingsTabs.When>
+        <SettingsTabs.When tabId="email">
+          <TextField
+            control={form.control}
+            icon="tabler:server"
+            label="inputs.smtpHost"
+            name="smtp_host"
+            placeholder="e.g. smtp.example.com"
+          />
+          <NumberField
+            control={form.control}
+            icon="tabler:plug"
+            label="inputs.smtpPort"
+            name="smtp_port"
+          />
+          <SwitchField
+            control={form.control}
+            description="Enable implicit TLS (typically port 465). Leave off for STARTTLS on port 587."
+            icon="tabler:lock"
+            label="inputs.smtpSecure"
+            name="smtp_secure"
+          />
+          <TextField
+            control={form.control}
+            icon="tabler:user"
+            label="inputs.smtpUsername"
+            name="smtp_username"
+            placeholder="SMTP username"
+          />
+          <TextField
+            isPassword
+            control={form.control}
+            icon="tabler:key"
+            label="inputs.smtpPassword"
+            name="smtp_password"
+            placeholder={
+              settingsQuery.data.smtp_password_configured
+                ? 'Leave blank to keep the saved password'
+                : 'SMTP password'
+            }
+          />
+          <TextField
+            control={form.control}
+            icon="tabler:user"
+            label="inputs.smtpFromName"
+            name="smtp_from_name"
+            placeholder="e.g. LifeForge"
+          />
+          <TextField
+            control={form.control}
+            icon="tabler:mail"
+            label="inputs.smtpFromEmail"
+            name="smtp_from_email"
+            placeholder="e.g. billing@example.com"
+          />
+          <Button
+            icon="tabler:mail-forward"
+            mt="sm"
+            variant="secondary"
+            width="100%"
+            onClick={() => {
+              open(TestInvoiceMakerEmailModal, {
+                defaultRecipient:
+                  settingsQuery.data.company_email ||
+                  settingsQuery.data.smtp_from_email
+              })
+            }}
+          >
+            sendTestEmail
+          </Button>
         </SettingsTabs.When>
       </SettingsTabs.Root>
     </FormModal>

@@ -12,6 +12,7 @@ export const COLORS = {
 
 export function formatCurrency(value: number): string {
   return value.toLocaleString('en-MY', {
+    maximumFractionDigits: 2,
     minimumFractionDigits: 2
   })
 }

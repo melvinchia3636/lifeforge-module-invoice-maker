@@ -35,13 +35,16 @@
     "duplicate": "复制",
     "manageClients": "管理客户",
     "changeStatus": "更改状态",
-    "settings": "设置"
+    "settings": "设置",
+    "sendEmail": "发送邮件",
+    "sendTestEmail": "发送测试邮件"
   },
   "tabs": {
     "company": "公司",
     "defaults": "默认",
     "bank": "银行",
-    "numbering": "编号"
+    "numbering": "编号",
+    "email": "邮件"
   },
   "pages": {
     "newInvoice": "新建发票",
@@ -95,7 +98,18 @@
     "invoiceNumber": "发票编号",
     "receiptNumber": "收据编号",
     "referenceNumber": "参考编号",
-    "status": "状态"
+    "status": "状态",
+    "issuerName": "签发人姓名",
+    "designation": "职务",
+    "smtpHost": "SMTP 主机",
+    "smtpPort": "SMTP 端口",
+    "smtpSecure": "使用安全连接 (TLS/SSL)",
+    "smtpUsername": "SMTP 用户名",
+    "smtpPassword": "SMTP 密码",
+    "smtpFromName": "发件人名称",
+    "smtpFromEmail": "发件人邮箱",
+    "recipient": "收件人邮箱",
+    "testRecipient": "收件人邮箱"
   },
   "modals": {
     "clients": {
@@ -117,7 +131,9 @@
     "renameInvoice": "重命名发票",
     "renameReceipt": "重命名收据",
     "changeInvoiceStatus": "更改发票状态",
-    "changeReceiptStatus": "更改收据状态"
+    "changeReceiptStatus": "更改收据状态",
+    "sendEmail": "发送邮件",
+    "testEmail": "发送测试邮件"
   },
   "toast": {
     "invoiceCreated": "发票创建成功",
@@ -164,5 +180,15 @@
     "issued": "已开具",
     "overdue": "已逾期",
     "cancelled": "已取消"
+  },
+  "toasts": {
+    "emailSent": "邮件发送成功",
+    "emailFailed": "发送邮件失败",
+    "testEmailSent": "测试邮件发送成功",
+    "testEmailFailed": "发送测试邮件失败"
+  },
+  "validation": {
+    "emailRequired": "邮箱为必填项",
+    "emailInvalid": "请输入有效的邮箱地址"
   }
 }
