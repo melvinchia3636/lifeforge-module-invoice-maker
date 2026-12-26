@@ -171,7 +171,7 @@ export default function DocumentViewHeader({
                 label="createReceipt"
                 onClick={() =>
                   navigate(
-                    `/melvinchia3636--invoice-maker/receipt/modify?fromInvoice=${data.id}`
+                    `/melvinchia3636___invoice_maker/receipt/modify?fromInvoice=${data.id}`
                   )
                 }
               />
@@ -186,7 +186,7 @@ export default function DocumentViewHeader({
               label="edit"
               onClick={() =>
                 navigate(
-                  `/melvinchia3636--invoice-maker/${documentType}/modify/${data.id}`
+                  `/melvinchia3636___invoice_maker/${documentType}/modify/${data.id}`
                 )
               }
             />

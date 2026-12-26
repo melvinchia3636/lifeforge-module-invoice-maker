@@ -49,7 +49,7 @@ function DocWrapper({
         newButtonLabel="New Invoice"
         onManageSettings={() => open(ModifySettingsModal, {})}
         onNewClick={() =>
-          navigate(`/melvinchia3636--invoice-maker/${type}/modify`)
+          navigate(`/melvinchia3636___invoice_maker/${type}/modify`)
         }
       />
       <LayoutWithSidebar>
@@ -81,7 +81,7 @@ function DocWrapper({
       <FAB
         icon="tabler:plus"
         onClick={() =>
-          navigate(`/melvinchia3636--invoice-maker/${type}/modify`)
+          navigate(`/melvinchia3636___invoice_maker/${type}/modify`)
         }
       />
     </>

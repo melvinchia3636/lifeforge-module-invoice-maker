@@ -61,7 +61,7 @@ export default function DocSidebar({
         actionButton={{
           icon: 'tabler:settings',
           onClick: () => {
-            navigate('/melvinchia3636--invoice-maker/client')
+            navigate('/melvinchia3636___invoice_maker/client')
           }
         }}
         label="clients"

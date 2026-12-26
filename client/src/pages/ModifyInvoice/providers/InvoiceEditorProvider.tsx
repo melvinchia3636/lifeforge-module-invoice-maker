@@ -113,7 +113,7 @@ function InvoiceEditorProvider({ children }: { children: React.ReactNode }) {
       onSuccess: () => {
         qc.invalidateQueries({ queryKey: forgeAPI.invoices.key })
         toast.success(t('toast.invoiceCreated'))
-        navigate('/melvinchia3636--invoice-maker')
+        navigate('/melvinchia3636___invoice_maker')
       }
     })
   )
@@ -127,7 +127,7 @@ function InvoiceEditorProvider({ children }: { children: React.ReactNode }) {
         onSuccess: () => {
           qc.invalidateQueries({ queryKey: forgeAPI.invoices.key })
           toast.success(t('toast.invoiceUpdated'))
-          navigate('/melvinchia3636--invoice-maker')
+          navigate('/melvinchia3636___invoice_maker')
         }
       })
   )

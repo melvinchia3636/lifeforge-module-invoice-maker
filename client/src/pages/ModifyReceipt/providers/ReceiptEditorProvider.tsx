@@ -138,7 +138,7 @@ const fromInvoiceId = searchParams.get('fromInvoice')
       onSuccess: () => {
         qc.invalidateQueries({ queryKey: forgeAPI.key })
         toast.success(t('toast.receiptCreated', 'Receipt created successfully'))
-        navigate('/melvinchia3636--invoice-maker/receipt')
+        navigate('/melvinchia3636___invoice_maker/receipt')
       }
     })
   )
@@ -152,7 +152,7 @@ const fromInvoiceId = searchParams.get('fromInvoice')
         onSuccess: () => {
           qc.invalidateQueries({ queryKey: forgeAPI.key })
           toast.success(t('toast.receiptUpdated', 'Receipt updated successfully'))
-          navigate('/melvinchia3636--invoice-maker/receipt')
+          navigate('/melvinchia3636___invoice_maker/receipt')
         }
       })
   )

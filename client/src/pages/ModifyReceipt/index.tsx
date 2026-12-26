@@ -28,7 +28,7 @@ const {
   return (
     <>
       <GoBackButton
-        onClick={() => navigate('/melvinchia3636--invoice-maker/receipt')}
+        onClick={() => navigate('/melvinchia3636___invoice_maker/receipt')}
       />
       <ReceiptHeaderSection />
       <Stack gap="lg" pb="lg" width="100%">

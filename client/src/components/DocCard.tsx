@@ -118,7 +118,7 @@ export default function DocCard<T extends DocEntry>({
       as="li"
       direction="row"
       onClick={() =>
-        navigate(`/melvinchia3636--invoice-maker/${type}/view/${data.id}`)
+        navigate(`/melvinchia3636___invoice_maker/${type}/view/${data.id}`)
       }
     >
       <Stack minWidth="0">
@@ -161,7 +161,7 @@ export default function DocCard<T extends DocEntry>({
           icon="tabler:pencil"
           label="edit"
           onClick={() =>
-            navigate(`/melvinchia3636--invoice-maker/${type}/modify/${data.id}`)
+            navigate(`/melvinchia3636___invoice_maker/${type}/modify/${data.id}`)
           }
         />
         <ContextMenuItem
