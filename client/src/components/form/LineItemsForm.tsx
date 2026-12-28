@@ -9,6 +9,12 @@ import {
   Icon,
   NumberInput,
   Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
   Text,
   TextAreaInput,
   WithDivide
@@ -41,71 +47,98 @@ export default function LineItemsForm({
 
   return (
     <Card>
-      {/* Desktop header - hidden on mobile */}
-      <Box
-        bg={{ base: 'bg-300', dark: 'bg-700' }}
-        display={{ base: 'none', lg: 'block' }}
-        p="md"
-      >
-        <Grid gap="md" templateCols="repeat(12, 1fr)">
-          <Box gridColumnSpan={6}>
-            <Flex align="center" gap="xs">
-              <Text
-                color={{ base: 'bg-800', dark: 'bg-100' }}
-                size="sm"
-                weight="medium"
-              >
-                {t('inputs.item')}
-              </Text>
-              <Icon color="dangerous" icon="uil:asterisk" size="0.75em" />
-            </Flex>
-          </Box>
-          <Box gridColumnSpan={2}>
-            <Text
-              align="center"
-              color={{ base: 'bg-800', dark: 'bg-100' }}
-              size="sm"
-              weight="medium"
-            >
-              {t('inputs.quantity')}
-            </Text>
-          </Box>
-          <Box gridColumnSpan={2}>
-            <Text
-              align="center"
-              color={{ base: 'bg-800', dark: 'bg-100' }}
-              size="sm"
-              weight="medium"
-            >
-              {t('inputs.rate')}
-            </Text>
-          </Box>
-          <Box gridColumnSpan={2} pr="xl">
-            <Text
-              align="right"
-              color={{ base: 'bg-800', dark: 'bg-100' }}
-              size="sm"
-              weight="medium"
-            >
-              {t('inputs.amount')}
-            </Text>
-          </Box>
-        </Grid>
+      <Box display={{ base: 'none', lg: 'block' }}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHeaderCell align="left" width="50%">
+                <Flex align="center" gap="xs">
+                  <Text size="sm" weight="medium">
+                    {t('inputs.item')}
+                  </Text>
+                  <Icon color="dangerous" icon="uil:asterisk" size="0.75em" />
+                </Flex>
+              </TableHeaderCell>
+              <TableHeaderCell>{t('inputs.quantity')}</TableHeaderCell>
+              <TableHeaderCell>{t('inputs.rate')}</TableHeaderCell>
+              <TableHeaderCell align="right">
+                {t('inputs.amount')}
+              </TableHeaderCell>
+              <TableHeaderCell width="3rem" />
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {items.map((item, index) => (
+              <TableRow key={index} bg="transparent">
+                <TableCell>
+                  <TextAreaInput
+                    placeholder="Item description"
+                    value={item.description}
+                    variant="plain"
+                    onChange={val =>
+                      onUpdateLineItem(index, 'description', val)
+                    }
+                  />
+                </TableCell>
+                <TableCell>
+                  <NumberInput
+                    icon=""
+                    label=""
+                    min={0}
+                    value={item.quantity}
+                    variant="plain"
+                    onChange={val =>
+                      onUpdateLineItem(index, 'quantity', val || 0)
+                    }
+                  />
+                </TableCell>
+                <TableCell>
+                  <CurrencyInput
+                    icon=""
+                    label=""
+                    prefix={currencySymbol}
+                    value={item.rate}
+                    variant="plain"
+                    onChange={val => onUpdateLineItem(index, 'rate', val || 0)}
+                  />
+                </TableCell>
+                <TableCell align="right">
+                  <Text align="right" weight="medium">
+                    {currencySymbol}{' '}
+                    {(item.quantity * item.rate).toLocaleString('en-MY', {
+                      maximumFractionDigits: 2,
+                      minimumFractionDigits: 2
+                    })}
+                  </Text>
+                </TableCell>
+                <TableCell align="center" width="3rem">
+                  {items.length > 1 && (
+                    <Button
+                      dangerous
+                      icon="tabler:trash"
+                      variant="plain"
+                      onClick={() => onRemoveLineItem(index)}
+                    />
+                  )}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       </Box>
 
-      <Stack gap="none" pt={{ base: 'none', lg: 'md' }}>
+      <Stack
+        display={{ base: 'flex', lg: 'none' }}
+        gap="none"
+        pt={{ base: 'none', lg: 'md' }}
+      >
         {items.map((item, index) => (
           <WithDivide key={index} axis="y">
-            <Box position="relative" py={{ base: 'lg', lg: 'md' }}>
-              {/* Mobile layout - stacked */}
-              <Stack display={{ base: 'flex', lg: 'none' }} gap="sm">
+            <Box position="relative" py="lg">
+              <Stack gap="sm">
                 <Box>
                   <Flex align="center" gap="xs" mb="xs">
-                    <Text
-                      as="label"
-                      color="muted"
-                      size="sm"
-                    >
+                    <Text as="label" color="muted" size="sm">
                       {t('inputs.item')}
                     </Text>
                     <Icon color="dangerous" icon="uil:asterisk" size="0.75em" />
@@ -173,75 +206,28 @@ export default function LineItemsForm({
                 </Flex>
               </Stack>
 
-              {/* Desktop layout - grid */}
-              <Grid
-                align="center"
-                display={{ base: 'none', lg: 'grid' }}
-                gap="md"
-                templateCols="repeat(12, 1fr)"
-              >
-                <Box gridColumnSpan={6}>
-                  <TextAreaInput
-                    placeholder="Item description"
-                    value={item.description}
+              {items.length > 1 && (
+                <Box
+                  position="absolute"
+                  right="0"
+                  style={{
+                    transform: 'translateY(-50%)'
+                  }}
+                  top="50%"
+                >
+                  <Button
+                    dangerous
+                    icon="tabler:trash"
                     variant="plain"
-                    onChange={val =>
-                      onUpdateLineItem(index, 'description', val)
-                    }
+                    onClick={() => onRemoveLineItem(index)}
                   />
                 </Box>
-                <Box gridColumnSpan={2}>
-                  <NumberInput
-                    icon=""
-                    label=""
-                    min={0}
-                    value={item.quantity}
-                    variant="plain"
-                    onChange={val =>
-                      onUpdateLineItem(index, 'quantity', val || 0)
-                    }
-                  />
-                </Box>
-                <Box gridColumnSpan={2}>
-                  <CurrencyInput
-                    icon=""
-                    label=""
-                    prefix={currencySymbol}
-                    value={item.rate}
-                    variant="plain"
-                    onChange={val => onUpdateLineItem(index, 'rate', val || 0)}
-                  />
-                </Box>
-                <Box gridColumnSpan={2} pr="xl">
-                  <Text align="right" weight="medium">
-                    {currencySymbol}{' '}
-                    {(item.quantity * item.rate).toLocaleString('en-MY', {
-                      maximumFractionDigits: 2,
-                      minimumFractionDigits: 2
-                    })}
-                  </Text>
-                </Box>
-              </Grid>
-
-              {/* Delete button */}
-              <Box
-                position="absolute"
-                right="0"
-                style={{
-                  transform: 'translateY(-50%)'
-                }}
-                top="50%"
-              >
-                <Button
-                  icon="tabler:trash"
-                  variant="plain"
-                  onClick={() => onRemoveLineItem(index)}
-                />
-              </Box>
+              )}
             </Box>
           </WithDivide>
         ))}
       </Stack>
+
       <Box p="md">
         <Button
           icon="tabler:plus"
