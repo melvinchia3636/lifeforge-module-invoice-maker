@@ -37,8 +37,8 @@ function ReceiptTopInfoForm() {
   const clientsQuery = useQuery(forgeAPI.clients.list.queryOptions())
 
   const clients = clientsQuery.data || []
-  
-const { formData, updateField } = useReceiptEditor()
+
+  const { formData, updateField } = useReceiptEditor()
 
   return (
     <Card>
@@ -61,7 +61,7 @@ const { formData, updateField } = useReceiptEditor()
                 if (!targetClient) {
                   return (
                     <Flex align="center" color="muted" gap="sm">
-                      <Icon icon="tabler:user" size="1.25rem" />
+                      <Icon icon="tabler:user" />
                       <Text>Select Client</Text>
                     </Flex>
                   )
@@ -69,7 +69,7 @@ const { formData, updateField } = useReceiptEditor()
 
                 return (
                   <Flex align="center" gap="sm" minWidth="0">
-                    <Icon icon="tabler:user" size="1.25rem" />
+                    <Icon icon="tabler:user" />
                     <Text truncate>{targetClient.name}</Text>
                   </Flex>
                 )
@@ -123,8 +123,10 @@ const { formData, updateField } = useReceiptEditor()
             <ListboxInput
               renderContent={() => (
                 <Flex align="center" gap="sm" minWidth="0">
-                  <Icon icon="tabler:credit-card" size="1.25rem" />
-                  <Text truncate>{formData.payment_method || 'Select Payment Method'}</Text>
+                  <Icon icon="tabler:credit-card" />
+                  <Text truncate>
+                    {formData.payment_method || 'Select Payment Method'}
+                  </Text>
                 </Flex>
               )}
               value={formData.payment_method}
