@@ -15,7 +15,7 @@ export function CompanyHeader({
   title: string
 }) {
   return (
-    <View style={styles.header}>
+    <View fixed style={styles.header}>
       <View style={styles.headerDivider}>
         <View style={styles.headerRow}>
           {logoSrc && <Image src={logoSrc} style={styles.logo} />}
