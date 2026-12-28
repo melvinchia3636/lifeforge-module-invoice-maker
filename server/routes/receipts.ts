@@ -546,6 +546,13 @@ export const sendEmail = forge
         }
       })
 
+      if (receipt.status === 'draft') {
+        await db
+          .update(invoiceMakerReceipts)
+          .set({ status: 'issued', updated: new Date() })
+          .where(eq(invoiceMakerReceipts.id, id))
+      }
+
       return response.noContent()
     }
   )

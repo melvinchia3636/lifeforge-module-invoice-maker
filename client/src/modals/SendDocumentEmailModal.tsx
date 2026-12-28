@@ -122,6 +122,10 @@ export default function SendDocumentEmailModal({
                   recipient: values.recipient,
                   attachment: file
                 })
+
+              await queryClient.invalidateQueries({
+                queryKey: forgeAPI.receipts.key
+              })
             }
 
             toast.success(t('toasts.emailSent'))
