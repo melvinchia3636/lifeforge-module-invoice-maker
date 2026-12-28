@@ -93,8 +93,7 @@ export function createStyles(fontFamily: string) {
     },
     lineItems: {
       borderColor: COLORS.border,
-      borderWidth: 1,
-      marginBottom: 18
+      borderWidth: 1
     },
     lineItemsHeader: {
       backgroundColor: COLORS.dark,
@@ -124,6 +123,7 @@ export function createStyles(fontFamily: string) {
       alignItems: 'flex-end',
       flexDirection: 'column',
       marginLeft: 'auto',
+      marginTop: 18,
       width: '50%'
     },
     totalRow: {
