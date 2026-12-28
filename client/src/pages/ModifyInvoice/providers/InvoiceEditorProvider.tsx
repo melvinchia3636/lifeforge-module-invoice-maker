@@ -9,6 +9,7 @@ import {
   useState
 } from 'react'
 import { useNavigate, useParams } from 'react-router'
+import z from 'zod'
 
 import { useModuleTranslation } from '@lifeforge/localization'
 import { toast } from '@lifeforge/ui'
@@ -39,6 +40,51 @@ interface InvoiceFormData {
   amount_paid: number
   notes: string
   items: LineItem[]
+}
+
+function createInvoiceFormSchema(
+  t: ReturnType<typeof useModuleTranslation>['t']
+) {
+  return z
+    .object({
+      bill_to: z
+        .string()
+        .min(1, t('toast.clientRequired', 'Client is required')),
+      date: z.date(t('toast.dateRequired', 'Date is required')),
+      due_date: z.date(t('toast.dueDateRequired', 'Due date is required')),
+      payment_terms: z.string(),
+      po_number: z.string(),
+      status: z.enum(['draft', 'sent', 'paid', 'overdue', 'cancelled']),
+      shipping_address: z.string(),
+      tax_type: z.enum(['rate', 'fixed', '']),
+      tax_amount: z.number(),
+      discount_type: z.enum(['rate', 'fixed', '']),
+      discount_amount: z.number(),
+      shipping_amount: z.number(),
+      amount_paid: z.number(),
+      notes: z.string(),
+      items: z
+        .array(
+          z.object({
+            id: z.string().optional(),
+            description: z.string(),
+            quantity: z.number(),
+            rate: z.number(),
+            order: z.number()
+          })
+        )
+        .refine(
+          items => items.some(item => item.description.trim() !== ''),
+          t('toast.itemsRequired', 'At least one line item is required')
+        )
+    })
+    .refine(
+      ({ date, due_date }) => !dayjs(due_date).isBefore(dayjs(date), 'day'),
+      {
+        message: t('toast.dueDateBeforeDate', 'Due date cannot be before date'),
+        path: ['due_date']
+      }
+    )
 }
 
 const INITIAL_FORM_DATA: InvoiceFormData = {
@@ -235,47 +281,37 @@ function InvoiceEditorProvider({ children }: { children: React.ReactNode }) {
   const currencySymbol = settingsQuery.data?.currency_symbol || 'RM'
 
   const handleSubmit = async () => {
-    if (!formData.bill_to) {
-      toast.error(t('toast.clientRequired', 'Client is required'))
+    const validation = createInvoiceFormSchema(t).safeParse(formData)
+
+    if (!validation.success) {
+      toast.error(
+        validation.error.issues[0]?.message || 'Invalid form data'
+      )
 
       return
     }
 
-    if (!formData.date) {
-      toast.error(t('toast.dateRequired', 'Date is required'))
+    const validated = validation.data
 
-      return
-    }
-
-    if (!formData.due_date) {
-      toast.error(t('toast.dueDateRequired', 'Due date is required'))
-
-      return
-    }
-
-    const items = formData.items.filter(item => item.description.trim() !== '')
-
-    if (items.length === 0) {
-      toast.error(t('toast.itemsRequired', 'At least one line item is required'))
-
-      return
-    }
+    const items = validated.items.filter(
+      item => item.description.trim() !== ''
+    )
 
     const payload = {
-      bill_to: formData.bill_to || undefined,
-      date: formData.date.toISOString(),
-      due_date: formData.due_date.toISOString(),
-      payment_terms: formData.payment_terms,
-      po_number: formData.po_number,
-      status: formData.status,
-      shipping_address: formData.shipping_address,
-      tax_type: formData.tax_type || undefined,
-      tax_amount: formData.tax_amount,
-      discount_type: formData.discount_type || undefined,
-      discount_amount: formData.discount_amount,
-      shipping_amount: formData.shipping_amount,
-      amount_paid: formData.amount_paid,
-      notes: formData.notes,
+      bill_to: validated.bill_to || undefined,
+      date: validated.date.toISOString(),
+      due_date: validated.due_date.toISOString(),
+      payment_terms: validated.payment_terms,
+      po_number: validated.po_number,
+      status: validated.status,
+      shipping_address: validated.shipping_address,
+      tax_type: validated.tax_type || undefined,
+      tax_amount: validated.tax_amount,
+      discount_type: validated.discount_type || undefined,
+      discount_amount: validated.discount_amount,
+      shipping_amount: validated.shipping_amount,
+      amount_paid: validated.amount_paid,
+      notes: validated.notes,
       items
     }
 

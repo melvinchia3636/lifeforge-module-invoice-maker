@@ -101,6 +101,7 @@ function TopInfoSection() {
               <Icon color="dangerous" icon="uil:asterisk" size="0.75em" />
             </Flex>
             <DateInput
+              endDate={formData.due_date}
               value={formData.date}
               variant="plain"
               onChange={val => val && updateField('date', val)}
@@ -114,6 +115,7 @@ function TopInfoSection() {
               <Icon color="dangerous" icon="uil:asterisk" size="0.75em" />
             </Flex>
             <DateInput
+              startDate={formData.date}
               value={formData.due_date}
               variant="plain"
               onChange={val => val && updateField('due_date', val)}

@@ -144,6 +144,7 @@
     "clientRequired": "必須選擇客戶",
     "dateRequired": "必須選擇日期",
     "dueDateRequired": "必須選擇到期日",
+    "dueDateBeforeDate": "到期日不能早於日期",
     "itemsRequired": "至少需要一個項目",
     "paymentMethodRequired": "必須選擇付款方式"
   },

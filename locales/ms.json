@@ -144,6 +144,7 @@
     "clientRequired": "Pelanggan diperlukan",
     "dateRequired": "Tarikh diperlukan",
     "dueDateRequired": "Tarikh matang diperlukan",
+    "dueDateBeforeDate": "Tarikh matang tidak boleh sebelum tarikh",
     "itemsRequired": "Sekurang-kurangnya satu item diperlukan",
     "paymentMethodRequired": "Kaedah pembayaran diperlukan"
   },

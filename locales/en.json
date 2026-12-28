@@ -144,6 +144,7 @@
     "clientRequired": "Client is required",
     "dateRequired": "Date is required",
     "dueDateRequired": "Due date is required",
+    "dueDateBeforeDate": "Due date cannot be before date",
     "itemsRequired": "At least one item is required",
     "paymentMethodRequired": "Payment method is required"
   },

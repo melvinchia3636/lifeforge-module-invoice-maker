@@ -1,3 +1,4 @@
+import dayjs from 'dayjs'
 import { and, desc, eq, ilike, or, sql } from 'drizzle-orm'
 import { createSelectSchema } from 'drizzle-orm/zod'
 import z from 'zod'
@@ -78,21 +79,42 @@ const lineItemsSchema = z
   )
   .optional()
 
-const CreateInvoiceBodySchema = z.object({
-  ...invoiceBodyFields,
-  date: z.string(),
-  due_date: z.string(),
-  status: z.enum(['draft', 'sent', 'paid', 'overdue', 'cancelled']),
-  items: lineItemsSchema
-})
+const isDueDateNotBeforeDate = (data: {
+  date?: string | Date
+  due_date?: string | Date
+}) => {
+  if (data.date === undefined || data.due_date === undefined) {
+    return true
+  }
 
-const UpdateInvoiceBodySchema = z.object({
-  ...invoiceBodyFields,
-  invoice_number: z.string().optional(),
-  date: z.string().optional(),
-  due_date: z.string().optional(),
-  items: lineItemsSchema
-})
+  return !dayjs(data.due_date).isBefore(dayjs(data.date), 'day')
+}
+
+const CreateInvoiceBodySchema = z
+  .object({
+    ...invoiceBodyFields,
+    date: z.string(),
+    due_date: z.string(),
+    status: z.enum(['draft', 'sent', 'paid', 'overdue', 'cancelled']),
+    items: lineItemsSchema
+  })
+  .refine(isDueDateNotBeforeDate, {
+    message: 'Due date cannot be before date',
+    path: ['due_date']
+  })
+
+const UpdateInvoiceBodySchema = z
+  .object({
+    ...invoiceBodyFields,
+    invoice_number: z.string().optional(),
+    date: z.string().optional(),
+    due_date: z.string().optional(),
+    items: lineItemsSchema
+  })
+  .refine(isDueDateNotBeforeDate, {
+    message: 'Due date cannot be before date',
+    path: ['due_date']
+  })
 
 function computeAggregate(
   invoice: typeof invoiceMakerInvoices.$inferSelect,
@@ -246,6 +268,9 @@ export const create = forge
   .callback(async ({ db, body, response }) => {
     const { items, ...invoiceData } = body
 
+    const date = new Date(invoiceData.date)
+    const dueDate = new Date(invoiceData.due_date)
+
     const settings = await db.query.settings.findFirst()
 
     let invoiceNumber = '001'
@@ -268,8 +293,8 @@ export const create = forge
       .values({
         invoice_number: invoiceNumber,
         bill_to: invoiceData.bill_to || null,
-        date: new Date(invoiceData.date),
-        due_date: new Date(invoiceData.due_date),
+        date,
+        due_date: dueDate,
         payment_terms: invoiceData.payment_terms ?? '',
         po_number: invoiceData.po_number ?? '',
         status: invoiceData.status,
@@ -318,6 +343,22 @@ export const update = forge
   })
   .callback(async ({ db, query: { id }, body, response }) => {
     const { items, date, due_date, bill_to, ...rest } = body
+
+    if (date !== undefined || due_date !== undefined) {
+      const existing = await db.query.invoices.findFirst({ where: { id } })
+      const resolvedDate = date !== undefined ? new Date(date) : existing?.date
+      const resolvedDueDate =
+        due_date !== undefined ? new Date(due_date) : existing?.due_date
+
+      if (
+        !isDueDateNotBeforeDate({
+          date: resolvedDate,
+          due_date: resolvedDueDate
+        })
+      ) {
+        return response.badRequest('Due date cannot be before date')
+      }
+    }
 
     const [invoice] = await db
       .update(invoiceMakerInvoices)
