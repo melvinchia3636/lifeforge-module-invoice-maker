@@ -127,9 +127,9 @@ export default function DocCard<T extends DocEntry>({
             #{data[`${type}_number` as never]}
           </Text>
           <TagChip
-            color={statusConfig[data.status || 'draft'].color}
+            color={statusConfig[data.status || 'draft']?.color}
             flexShrink="0"
-            icon={statusConfig[data.status || 'draft'].icon}
+            icon={statusConfig[data.status || 'draft']?.icon}
             label={t(`statuses.${data.status || 'draft'}`)}
           />
         </Flex>
