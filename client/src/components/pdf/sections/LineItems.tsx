@@ -13,7 +13,7 @@ export function LineItems({
 }) {
   return (
     <View style={styles.lineItems}>
-      <View style={styles.lineItemsHeader}>
+      <View fixed style={styles.lineItemsHeader}>
         <View style={styles.column6}>
           <Text style={styles.lineItemsHeaderCell}>Item</Text>
         </View>
